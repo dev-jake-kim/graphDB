@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+
+# runtime state on the experiment server (large or regenerable)
+data/
+logs/
+neo4j/
+qdrant/
+exports/
+graphiti/
+LongMemEval/
