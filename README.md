@@ -103,20 +103,7 @@ Graphiti는 [getzep/graphiti](https://github.com/getzep/graphiti) `fb60e59`을 �
 
 같은 답변·채점 모델 기준으로 DPR(user turn 단위, Qdrant) **57.2%**, Graphiti(BM25 + cosine + BFS, fact 20 + entity 20) **55.2%** 였다. 질문 유형별 결과는 [`docs/experiments.md`](docs/experiments.md) §3에 있다.
 
-## 5. 한계와 다음 단계
-
-**한계**
-- **통계적으로 유의하지 않다.** 4-hop의 8:3은 우연으로도 나올 수 있다(p=0.23). 2·3·4-hop 중 효과가 보인 한 집단을 고른 셈이므로 다중 비교 문제도 있다.
-- **처리 강도가 약했다.** MuSiQue graph는 작아서(질문당 fact 중앙값 89개), 133/300문항에서 조건을 만족하는 fact가 10개에 못 미쳤다.
-- **정답이 context에 있느냐가 더 크게 작용했다.** 기본 상태 기준으로 정답이 context에 있으면 71.5%, 없으면 20.9%다. 연결 효과는 이보다 훨씬 작다.
-- **절대 수치는 paper와 비교할 수 없다.** 채점 모델이 paper(GPT-4o)와 다르다. 조건 간 상대 비교는 유효하다.
-
-**다음 단계**
-1. **확증 실험:** MuSiQue dev의 4-hop 405문항 전체로, `connect − nonconnect` 하나만 사전에 주 결과로 정하고 검정한다. 지금 수준의 효과(결과가 갈리는 비율 약 11%, 차이 5%p)라면 약 340문항이 필요하다.
-2. 연결형 fact가 정답 근거 paragraph(supporting paragraph)에서 나왔는지 표시해, 정답 사슬을 잇는 연결과 아무 연결을 구분한다.
-3. 위 결과를 바탕으로 BFS 대신 "이 방향으로 가면 정답 근거가 있는가"를 예측하는 탐색으로 바꾼다([`docs/method.md`](docs/method.md)).
-
-## 6. 재현
+## 5. 재현
 
 GPU 약 96GB(RTX PRO 6000 Blackwell 1장)에서 실행했다. LongMemEval_s graph 구축은 재시작 포함 약 5일, MuSiQue 300문항 구축은 약 1.7시간이 걸렸다.
 
@@ -153,7 +140,7 @@ python scripts/analyze_connectivity.py results/judged_conn_musique_answers.csv -
 - 스크립트의 Neo4j 비밀번호 기본값은 `graphdb-lme`이다. `--neo4j-password` 또는 `NEO4J_PASSWORD`로 바꿀 수 있다.
 - 오래 걸리는 작업은 `scripts/gpu_watchdog.sh <세션> <완료표시파일> '<명령>'`으로 감싸 실행하면 된다. 멈추거나 비정상 종료되면 자동으로 이어서 다시 실행한다.
 
-## 7. 저장소 구성
+## 6. 저장소 구성
 
 | 경로 | 내용 |
 |---|---|
